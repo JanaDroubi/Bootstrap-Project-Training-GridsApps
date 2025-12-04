@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لمسة ذهبية للمجوهرات | الرئيسية</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root { --gold: #d4af37; }
+    body { font-family: "Poppins", sans-serif; color: #333; background-color: #fafafa; }
+    .text-gold { color: var(--gold) !important; }
+    .btn-gold {
+      background-color: var(--gold);
+      color: #fff;
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-gold:hover { background-color: #b68d26; color: #fff; }
+    .navbar { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+    .hero-slider { position: relative; overflow: hidden; border-radius: 12px; }
+    .slide { display: none; position: absolute; width: 100%; height: 100%; transition: opacity 1.2s ease-in-out; }
+    .slide.active { display: block; opacity: 1; animation: fade 2s; }
+    @keyframes fade { from { opacity: 0.3; } to { opacity: 1; } }
+    h1, h2, h3, h4 { letter-spacing: 0.5px; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-gold" href="index.html"><i class="bi bi-gem"></i> لمسة ذهبية</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="/ar/index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ar/collections.html">المجموعات</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ar/shop.html">المتجر</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ar/about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="/ar/contact.html">تواصل معنا</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-secondary btn-sm" href="../en/index.html">English</a>
+          <button class="btn btn-gold btn-sm" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <i class="bi bi-send"></i> اطلب عرض
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="d-flex align-items-center" style="min-height: 100vh; background: linear-gradient(135deg, #f5f5f5, #eaeaea);">
+    <div class="container text-end">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1 class="fw-bold display-1">
+            اكتشف <span class="text-gold">الأناقة الخالدة</span>
+          </h1>
+          <p class="lead mb-4 fs-3">
+            مجوهرات مصنوعة يدوياً — كل تفصيلة تلمع بالفخامة.
+          </p>
+          <div class="d-flex gap-2 justify-content-end">
+            <a href="shop.html" class="btn btn-gold btn-lg px-4">تسوق الآن</a>
+            <a href="collections.html" class="btn btn-outline-dark btn-lg px-4">استكشف المجموعات</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Collections -->
+  <section class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold text-gold mb-3">المجموعات المميزة</h2>
+      <p class="text-muted mb-5">تألق رقيق لكل مناسبة.</p>
+      <div class="row g-4 justify-content-center">
+
+        <!-- Ring Card -->
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 rounded-3">
+            <img id="hollyRing" src="https://shlomitofir.com/cdn/shop/files/0412612-Holly_Ring-6.jpg?v=1761034152&width=800" class="card-img-top rounded-3" alt="خاتم هولي ذهبي">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">خاتم هولي</h5>
+              <p class="card-text text-muted">قطعة خالدة تشع أناقة.</p>
+              <div class="d-flex justify-content-between">
+                <button class="btn btn-outline-dark btn-sm" onclick="toggleImage('hollyRing', this)">تحويل إلى فضي</button>
+                <button class="btn btn-gold btn-sm">أضف إلى السلة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earrings Card -->
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 rounded-3">
+            <img id="louisaEarrings" src="https://shlomitofir.com/cdn/shop/files/0349962-LouisaHoopEarrings-4.jpg?v=1761041071&width=700" class="card-img-top rounded-3" alt="أقراط لويزا ذهبية">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">أقراط لويزا</h5>
+              <p class="card-text text-muted">أقراط أنيقة لأي مناسبة.</p>
+              <div class="d-flex justify-content-between">
+                <button class="btn btn-outline-dark btn-sm" onclick="toggleImage('louisaEarrings', this)">تحويل إلى فضي</button>
+                <button class="btn btn-gold btn-sm">أضف إلى السلة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Necklace Card -->
+        <div class="col-md-4">
+          <div class="card shadow-sm border-0 rounded-3">
+            <img id="romyNecklace" src="https://shlomitofir.com/cdn/shop/files/0125262-Romy_Necklace-9.jpg?v=1761051553&width=700" class="card-img-top rounded-3" alt="قلادة رومي ذهبية">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">قلادة رومي</h5>
+              <p class="card-text text-muted">قلادة رقيقة لتكملة إطلالتك.</p>
+              <div class="d-flex justify-content-between">
+                <button class="btn btn-outline-dark btn-sm" onclick="toggleImage('romyNecklace', this)">تحويل إلى فضي</button>
+                <button class="btn btn-gold btn-sm">أضف إلى السلة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<script>
+  const images = {
+    hollyRing: {
+      gold: "https://shlomitofir.com/cdn/shop/files/0412612-Holly_Ring-6.jpg?v=1761034152&width=800",
+      silver: "https://shlomitofir.com/cdn/shop/files/0412612-Holly_Ring-7.jpg?v=1761034152&width=700",
+      isGold: true
+    },
+    louisaEarrings: {
+      gold: "https://shlomitofir.com/cdn/shop/files/0349962-LouisaHoopEarrings-4.jpg?v=1761041071&width=700",
+      silver: "https://shlomitofir.com/cdn/shop/files/0349962-LouisaHoopEarrings-3.jpg?v=1761041081&width=700",
+      isGold: true
+    },
+    romyNecklace: {
+      gold: "https://shlomitofir.com/cdn/shop/files/0125262-Romy_Necklace-9.jpg?v=1761051553&width=700",
+      silver: "https://shlomitofir.com/cdn/shop/files/0125262-Romy_Necklace-10.jpg?v=1761051553&width=700",
+      isGold: true
+    }
+  };
+
+  function toggleImage(id, btn) {
+    const item = images[id];
+    if(item.isGold){
+      document.getElementById(id).src = item.silver;
+      btn.textContent = "تحويل إلى ذهبي";
+    } else {
+      document.getElementById(id).src = item.gold;
+      btn.textContent = "تحويل إلى فضي";
+    }
+    item.isGold = !item.isGold;
+  }
+</script>
+
+<!-- Footer -->
+<footer class="bg-dark text-white mt-5">
+  <div class="container py-4 text-center">
+    <h5 class="text-gold fw-bold">لمسة ذهبية للمجوهرات</h5>
+    <p class="small mb-3">حيث يلتقي الفن بالجمال الخالد.</p>
+    <div class="d-flex justify-content-center gap-3 mb-3">
+      <a href="#" class="link-light"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="link-light"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="link-light"><i class="bi bi-whatsapp"></i></a>
+    </div>
+    <div class="text-secondary small">
+      © 2025 لمسة ذهبية • <a href="privacy.html" class="link-light">سياسة الخصوصية</a> • 
+      <a href="terms.html" class="link-light">الشروط والأحكام</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
